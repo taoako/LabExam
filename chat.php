@@ -25,32 +25,36 @@ $messages = array_reverse($stmt->fetchAll(PDO::FETCH_ASSOC));
 ?>
 <!doctype html>
 <html>
+
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Chat</title>
     <link rel="stylesheet" href="styles.css">
     <meta http-equiv="refresh" content="8">
- </head>
+</head>
+
 <body>
-<div class="box">
-    <h2>Simple Chat</h2>
-    <div class="meta">Logged in as <strong><?=htmlspecialchars($username)?></strong> — <a href="logout.php">Logout</a></div>
+    <div class="box">
+        <h2>Simple Chat</h2>
+        <div class="meta">Logged in as <strong><?= htmlspecialchars($username) ?></strong> — <a href="logout.php">Logout</a></div>
 
-    <div class="messages">
-        <?php foreach ($messages as $m): ?>
-            <div class="message">
-                <span class="who"><?=htmlspecialchars($m['username'])?></span>
-                <span class="when"><?=htmlspecialchars($m['created_at'])?></span>
-                <div class="text"><?=nl2br(htmlspecialchars($m['message']))?></div>
-            </div>
-        <?php endforeach; ?>
+        <div class="messages">
+            <?php foreach ($messages as $m): ?>
+                <div class="message">
+                    <span class="who"><?= htmlspecialchars($m['username']) ?></span>
+                    <span class="when"><?= htmlspecialchars($m['created_at']) ?></span>
+                    <div class="text"><?= nl2br(htmlspecialchars($m['message'])) ?></div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+        <form method="post" action="">
+            <textarea name="message" rows="3" placeholder="Type your message..."></textarea><br>
+            <button type="submit">Send</button>
+        </form>
+        <p class="hint">Messages are stored in the local database in plain text (username & password).</p>
     </div>
-
-    <form method="post" action="">
-        <textarea name="message" rows="3" placeholder="Type your message..."></textarea><br>
-        <button type="submit">Send</button>
-    </form>
-    <p class="hint">Messages are stored in the local database in plain text (username & password).</p>
-</div>
 </body>
+
 </html>
